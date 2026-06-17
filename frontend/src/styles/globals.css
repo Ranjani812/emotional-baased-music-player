@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --purple: #8b5cf6;
+  --purple-dark: #6d28d9;
+  --purple-light: #a78bfa;
+  --blue: #3b82f6;
+  --electric: #06b6d4;
+  --pink: #ec4899;
+  --bg-main: #0a0a0f;
+  --bg-card: #13131a;
+  --bg-card2: #1a1a26;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-main);
+  color: #f8f8ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+/* Glassmorphism card */
+.glass-card {
+  background: rgba(19,19,26,0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Neon glow effects */
+.glow-purple { box-shadow: 0 0 30px rgba(139,92,246,0.3); }
+.glow-blue   { box-shadow: 0 0 30px rgba(59,130,246,0.3); }
+.text-gradient {
+  background: linear-gradient(135deg, var(--purple-light), var(--electric), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Song card hover */
+.song-card {
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.song-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
+  box-shadow: 0 12px 40px rgba(139,92,246,0.25);
+}
+
+/* Visualizer bars */
+.viz-bar {
+  animation: vbar var(--dur, 0.8s) ease-in-out infinite alternate;
+}
+@keyframes vbar {
+  from { height: 6px; }
+  to   { height: var(--h, 40px); }
+}
+
+/* Scan line animation */
+@keyframes scan-line {
+  from { top: 0; }
+  to   { top: 100%; }
+}
+.scan-line {
+  animation: scan-line 2s linear infinite;
+}
+
+/* Face detection box pulse */
+@keyframes face-pulse {
+  0%,100% { border-color: rgba(139,92,246,0.8); box-shadow: 0 0 20px rgba(139,92,246,0.4); }
+  50%      { border-color: rgba(6,182,212,0.8);  box-shadow: 0 0 30px rgba(6,182,212,0.5); }
+}
+.face-detect-box { animation: face-pulse 2s ease-in-out infinite; }
+
+/* Emoji pulse */
+@keyframes emoji-pulse {
+  0%,100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+.emoji-pulse { animation: emoji-pulse 2s ease-in-out infinite; }
+
+/* Progress bar fill */
+.progress-fill {
+  background: linear-gradient(90deg, var(--purple), var(--electric));
+  border-radius: 999px;
+  transition: width 0.5s linear;
+}
+
+/* Waveform */
+@keyframes w-bar {
+  from { height: 4px; }
+  to   { height: var(--wh, 24px); }
+}
+.w-bar { animation: w-bar var(--ws, 0.6s) ease-in-out infinite alternate; }
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--purple), var(--electric));
+  z-index: -1;
+}
+
+/* Input styles */
+input, textarea {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  color: #f8f8ff;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus {
+  border-color: var(--purple);
+}
+
+/* Toggle switch */
+.toggle-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggle-switch.on { background: var(--purple); }
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: left 0.2s;
+}
+.toggle-switch.on::after { left: 23px; }
+
+/* Particle float */
+@keyframes particle-float {
+  0%,100% { transform: translateY(0) scale(1); opacity: 0; }
+  20%      { opacity: 0.7; }
+  80%      { opacity: 0.3; }
+  50%      { transform: translateY(-80px) scale(1.4); }
+}
+.particle { animation: particle-float var(--dur,8s) var(--delay,0s) infinite ease-in-out; }
